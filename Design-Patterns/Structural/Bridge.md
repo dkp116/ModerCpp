@@ -1,4 +1,4 @@
-# Builder
+# Bridge
 
 This pattern splits an existing class/ classes into interfaces that can communicate with each other instead of having different shapes with different colours ie 
 GreenCricle 
