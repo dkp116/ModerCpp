@@ -47,3 +47,4 @@ ptr->foo();
 4.The function is called through that address.
 
 These are the steps of dyanmic dispatch, compilers often find it hard to use inlining here as the compiler does not know which function its actually calling until runtime.
+
