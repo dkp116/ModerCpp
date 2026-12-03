@@ -1,6 +1,6 @@
 # Forward referencing 
 
-When a template is used and you specify a type using typename, this is called forward referencing
+When a template is used and you specify a type using typename, this is called forward referencing  //need to refine this definition 
 
 ```cpp
 template <typename T>
