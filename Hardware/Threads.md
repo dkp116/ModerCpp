@@ -73,14 +73,15 @@ Think of it as a lock on a door: one thread enters, and the others must wait unt
 C++ example:
 
 ```cpp
-#include <mutex>
+mutex m;
+int balance = 100;
 
-std::mutex mtx;
-int counter = 0;
+void withdraw(int amount) {
+    m.lock();
 
-void increment() {
-    std::lock_guard<std::mutex> lock(mtx);
-    counter++;
+    balance -= amount;  // Critical section
+
+    m.unlock();
 }
 ```
 
@@ -90,9 +91,10 @@ Here:
 3. The lock is automatically released when the `lock_guard` goes out of scope.
 4. Another thread can then acquire the lock.
 
+
 ### B. Semaphore
 
-A semaphore is a synchronization primitive that controls access to a resource using a counter.
+A semaphore is a synchronization primitive that controls access to a resource using a counter, it is more of orchestrating threads rather then controlling ownership
 
 There are two common types:
 
@@ -100,6 +102,26 @@ There are two common types:
 - **Counting semaphore:** Allows a specified number of threads to access a resource simultaneously.
 
 For example, imagine a server can handle five concurrent requests. A counting semaphore initialized to five can limit access to five threads at once.
+
+there are 2 types of Semaphores, Binary and Counting. Counting semaphore restricts amount of thread can access certain areas and binary sempahore acts like a lock. Both are in the standard.
+
+```cpp
+binary_semaphore sem(0);
+
+// Thread A
+void download() {
+    cout << "Downloading file...\n";
+
+    sem.release();  // Signal completion
+}
+
+// Thread B
+void process() {
+    sem.acquire();  // Wait for signal
+
+    cout << "Processing file...\n";
+}
+```
 
 ### C. Atomic Operations
 
@@ -121,6 +143,7 @@ The increment is atomic, so multiple threads can safely update the counter witho
 
 **Important:** Atomic does not mean that context switches cannot happen. A thread can still be interrupted or switched out while using an atomic variable. The guarantee is that the atomic operation itself cannot be observed partially completed by another thread.
 
+
 ## 4. Other Synchronization Mechanisms
 
 | Mechanism | Purpose |
@@ -130,7 +153,7 @@ The increment is atomic, so multiple threads can safely update the counter witho
 | Atomic | Makes individual operations indivisible and safe against concurrent access |
 | Condition variable | Allows threads to sleep until a particular condition becomes true |
 
-there are 2 types of Semaphores, Binary and Counting. Counting semaphore restricts amount of thread can access certain areas and binary sempahore acts like a lock. Both are in the standard.
+
 
 
 Actions with a thread:
@@ -162,6 +185,25 @@ In C++, if a std::thread object goes out of scope while it is still joinable, it
 
 
 ## Producer Consumer Problem
+This is a desgin pattern not a problem
+Here are more thread design patterns you need to write notes on:
+
+Consumer	            Decouples tasks that produce and process data	            Thread pool with a task queue
+Readers–Writers	        Allows concurrent reads while controlling writes	        Shared cache or database
+Dining Philosophers	    Helps understand deadlocks and resource contention	        Multiple threads sharing resources
+Thread Pool	            Reuses a fixed number of worker threads         	        Web server request processing
+Fork–Join	            Splits large tasks into smaller parallel tasks	            Parallel sorting
+Future / Promise	    Represents the result of an asynchronous operation	        Async API calls
+Barrier	                Makes threads wait until all reach a synchronization point	Parallel computation
+Semaphore	            Limits concurrent access to a resource	                    Limiting database connections
+Monitor	                Synchronizes access to shared state	Thread-safe objects
+Actor                   Model	Each actor owns its state and communicates through messages	Distributed applications
 
 ## Lock Free Programming 
+These are data structures to write notes on 
+- Lock-free queues
+- Ring buffers
+- Lock-free hash maps
+- Atomic counters
+- Read-copy-update (RCU)
 

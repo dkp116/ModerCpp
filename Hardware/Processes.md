@@ -78,8 +78,12 @@ Processes often need to communicate and exchange data with each other. This is c
 
 Common IPC mechanisms include:
 
-- **Pipes:** Allow processes to communicate through a stream of bytes.
+- **Pipes:** Allow processes to communicate through a stream of bytes.  eg **"|"**
 - **Named Pipes:** Allow unrelated processes to communicate.
+  ```bash
+  mkfifo mypipe //this creates a named pipe that can be called in another terminal to receice data 
+  ```
+
 - **Shared Memory:** Allows multiple processes to access the same memory region.
 - **Message Queues:** Allow processes to exchange messages.
 - **Sockets:** Allow processes to communicate locally or over a network.
