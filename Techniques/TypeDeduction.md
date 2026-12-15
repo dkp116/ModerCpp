@@ -83,6 +83,14 @@ const is also dropped from top level unless its auto&, this follows the same ded
 
 template<typename T&>
 
+
+```cpp
+const int x = 10;
+auto y = x;
+
+template <typename T>
+void foo(T param);      //Here T is int as its passed as a copy to y and you may change this value during implementation
+```
 ## decltype
 
 

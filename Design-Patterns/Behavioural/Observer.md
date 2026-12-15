@@ -54,8 +54,12 @@ class Editor{
 
     public:
     Editor();
-    void openfile();
-    void closefile();
+    void openfile(
+        events.notify();
+    );
+    void closefile(
+        events.notify();
+    );
     EventManager getEvents(){return events;}
 }
 
